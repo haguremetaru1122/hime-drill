@@ -188,6 +188,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .choice { font-family: var(--mincho); font-size: 16px; display: grid; grid-template-columns: minmax(28px, max-content) 1fr; gap: 4px; white-space: pre-line; }
 .choice .lb { font-family: var(--gothic); font-weight: 700; color: var(--accent); white-space: nowrap; margin-right: 6px; }
 .choice .ctxs { grid-column: 2; font-size: 14px; color: var(--ink-soft); }
+.figtxt, .cnote { white-space: pre-wrap; }
+.cnote { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
 .opts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .opts button { border: 2px solid var(--rule); background: var(--surface); border-radius: 10px; min-height: 64px; display: grid; gap: 2px; place-items: center; padding: 6px 2px; }
 .opts button b { font-size: 20px; font-variant-numeric: tabular-nums; }
@@ -685,6 +687,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
         q.stemFigure ? el("figure", { class: "fig" }, encImg(q.stemFigure, `${q.id}の問題の図`)) : null,
         q.oxNote ? el("p", { class: "oxnote" }, q.oxNote) : null,
         c.context ? el("p", { class: "ctx" }, el("b", {}, "教授"), c.context) : null,
+        c.fig ? el("p", { class: "ctx figtxt" }, c.fig) : null,
         el("p", { class: "stmt" }, el("span", { class: "lb" }, c.label), c.context ? el("b", {}, "学生") : null, c.text)),
       el("div", { class: "ox" }, btnO, btnX),
       result);
@@ -764,6 +767,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
           el("div", { class: "explist" }, q.choices.filter(c => c.explanation).map(c => el("p", { class: "expl" },
             el("span", { class: "judge" }, c.label + " "),
             el("span", { class: `judge ${c.correct ? "t" : "f"}` }, c.correct ? "正しい。" : "誤り。"), c.explanation,
+            c.note ? el("span", { class: "cnote" }, c.note) : null,
             c.figure && c === q.choices.find(x => x.figure === c.figure) ? el("figure", { class: "fig" }, encImg(c.figure, `${q.id}の解説の図`)) : null))),
           q.explanation ? el("p", { class: "expl" }, q.explanation) : null,
           q.summary ? el("p", { class: "summary" }, q.summary) : null,
@@ -779,7 +783,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
         q.stemFigure ? el("figure", { class: "fig" }, encImg(q.stemFigure, `${q.id}の問題の図`)) : null,
         el("div", { class: "choices" }, q.choices.map(c => el("div", { class: "choice" },
           el("span", { class: "lb" }, c.label),
-          el("span", {}, c.context ? el("span", { class: "ctxs" }, "教授：" + c.context, el("br")) : null, c.text))))),
+          el("span", {}, c.context ? el("span", { class: "ctxs" }, "教授：" + c.context, el("br")) : null, c.fig ? el("span", { class: "ctxs figtxt" }, c.fig, el("br")) : null, c.text))))),
       el("div", { class: "opts", role: "group", "aria-label": "答えの番号" }, optBtns),
       result);
     keyHandler = e => {

@@ -1,6 +1,6 @@
 // 択一の姫：オフライン用
 // 版が変わると新しい一式を取り込み、画面に「新しい問題が届きました」を出す
-const VERSION = "f04ed2dfd43f";
+const VERSION = "6032abdecdd5";
 const CORE = ["./", "index.html", "manifest.webmanifest", "config.json", "data.bin", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const CORE_CACHE = "hime-core-" + VERSION;
 const PAGE_CACHE = "hime-pages";
